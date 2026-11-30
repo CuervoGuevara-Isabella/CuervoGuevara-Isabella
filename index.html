@@ -46,6 +46,17 @@
       overflow-x: hidden;
     }
 
+    /* Live Interactive Node Graph Canvas */
+    #node-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     /* Artistic Side Circuit Decorations (Desktop Margins Only) */
     .side-decor {
       position: fixed;
@@ -275,7 +286,7 @@
 
     /* TAB 1: ABOUT LANDING PAGE */
     .about-card {
-      background-color: var(--bg-card);
+      background-color: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border-subtle);
       border-top: 4px solid var(--blue-primary);
       border-radius: 12px;
@@ -431,7 +442,7 @@
     }
 
     .project-square {
-      background-color: var(--bg-card);
+      background-color: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border-subtle);
       border-top: 4px solid var(--blue-primary);
       border-radius: 10px;
@@ -523,7 +534,7 @@
 
     /* TAB 3: EXPERIENCE WITH LOGOS & IMAGES */
     .exp-card {
-      background-color: var(--bg-card);
+      background-color: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border-subtle);
       border-left: 4px solid var(--blue-primary);
       border-radius: 10px;
@@ -597,7 +608,7 @@
 
     /* TAB 4: OPINION ARTICLE & REFERENCES */
     .article-card {
-      background-color: var(--bg-card);
+      background-color: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 2.5rem;
@@ -728,6 +739,9 @@
 </head>
 <body>
 
+  <!-- Live Interactive Node-Graph Canvas Background -->
+  <canvas id="node-canvas" aria-hidden="true"></canvas>
+
   <!-- Artistic Side Circuit Traces (Left & Right Margins) -->
   <svg class="side-decor side-decor-left" viewBox="0 0 140 900" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
     <g fill="none" stroke-width="1.5">
@@ -764,7 +778,7 @@
   <nav class="navbar">
     <div class="nav-container">
       <button class="nav-brand" onclick="switchTab('about')">
-        <span class="brand-dot"></span> Your Name
+        <span class="brand-dot"></span> Isabella Cuervo
       </button>
       <div class="nav-tabs" role="tablist">
         <button class="tab-btn active" data-tab="about" onclick="switchTab('about')">About</button>
@@ -786,15 +800,15 @@
         <div class="about-top">
           <!-- Space for Your Own Picture -->
           <div class="img-slot profile-slot">
-            <span class="profesional-picture">Your Photo<br>(profile.jpg)</span>
-            <img src="profile.jpg" alt="Portrait of Your Name" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <span class="img-slot-label">Your Photo<br>(profile.jpg)</span>
+            <img src="profile.jpg" alt="Portrait of Isabella Cuervo" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
           </div>
 
           <div class="about-intro">
             <h1>Isabella Cuervo</h1>
             <div class="badge-row">
-              <span class="role-badge">Computer Science Major and Creative Writing Minor Student at Rowan Universities / Role</span>
-              <span class="status-badge">Open to Research, Computer Science and Publishing opportunities</span>
+              <span class="role-badge">Computer Science Major & Creative Writing Minor · Rowan University</span>
+              <span class="status-badge">Open to Research, CS & Publishing Opportunities</span>
             </div>
             <p>
               Write a concise 3–4 sentence introduction here. Explain what kind of problems you solve, the domain you specialize in, and what drives your work. Keep it specific and readable for someone visiting your page for the first time.
@@ -834,7 +848,7 @@
               <div class="skill-tags">
                 <span>Data Modeling</span>
                 <span>API Design</span>
-                <span>Technical Writing</span>
+                <span>Technical & Creative Writing</span>
               </div>
             </div>
           </div>
@@ -943,7 +957,6 @@
         <p>Roles, engineering ownership, and measurable outcomes.</p>
       </div>
 
-      <!-- Experience Item 1 -->
       <article class="exp-card">
         <div class="img-slot exp-logo-slot">
           <span class="img-slot-label">Logo<br>(logo-1.png)</span>
@@ -963,7 +976,6 @@
         </div>
       </article>
 
-      <!-- Experience Item 2 -->
       <article class="exp-card">
         <div class="img-slot exp-logo-slot">
           <span class="img-slot-label">Logo<br>(logo-2.png)</span>
@@ -991,9 +1003,8 @@
       <article class="article-card tech-frame">
         <span class="article-meta">Essay & Commentary</span>
         <h1>Why Boring Architecture Beats Premature Microservices</h1>
-        <div class="article-byline">By Your Name · Published November 2026</div>
+        <div class="article-byline">By Isabella Cuervo · Published November 2026</div>
 
-        <!-- Space for Opinion Article Picture -->
         <div class="img-slot article-img-slot">
           <span class="img-slot-label">Article Featured Picture (article-cover.jpg)</span>
           <img src="article-cover.jpg" alt="Diagram or illustration supporting the opinion article" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
@@ -1021,20 +1032,23 @@
           <h3>References</h3>
           <ol>
             <li>Martin Fowler, <em>MonolithFirst</em> (2015). <a href="https://martinfowler.com/bliki/MonolithFirst.html" target="_blank" rel="noopener">https://martinfowler.com/bliki/MonolithFirst.html</a></li>
-            <li>Peter Deutsch & James Gosling, <em>Fallacies of Distributed Computing</em>, Sun Microsystems Laboratories (1994).</li>
-            <li>Frank McSherry, Michael Isard, & Derek G. Murray, <em>Scalability! But at what COST?</em>, HotOS XV (2015).</li>
+            <li>Peter Deutsch &amp; James Gosling, <em>Fallacies of Distributed Computing</em>, Sun Microsystems Laboratories (1994).</li>
+            <li>Frank McSherry, Michael Isard, &amp; Derek G. Murray, <em>Scalability! But at what COST?</em>, HotOS XV (2015).</li>
           </ol>
         </div>
       </article>
     </section>
 
     <footer>
-      Your Name · Hosted on GitHub Pages
+      Isabella Cuervo · Hosted on GitHub Pages
     </footer>
 
   </main>
 
   <script>
+    /* ==========================================
+       TAB SWITCHING LOGIC
+       ========================================== */
     function switchTab(tabId) {
       document.querySelectorAll('.tab-panel').forEach(panel => {
         panel.classList.remove('active');
@@ -1060,6 +1074,120 @@
         switchTab(hash);
       }
     });
+
+    /* ==========================================
+       LIVE INTERACTIVE NODE-GRAPH CANVAS
+       ========================================== */
+    (function initNodeGraph() {
+      const canvas = document.getElementById('node-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width, height, nodes = [];
+      const mouse = { x: -9999, y: -9999, radius: 170 };
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener('mouseleave', () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(75, Math.floor((width * height) / 18000));
+        nodes = [];
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            radius: Math.random() * 2 + 1.8,
+            isAmber: Math.random() < 0.22
+          });
+        }
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+
+          if (!prefersReducedMotion) {
+            n.x += n.vx;
+            n.y += n.vy;
+
+            if (n.x < 0 || n.x > width) n.vx *= -1;
+            if (n.y < 0 || n.y > height) n.vy *= -1;
+
+            // Gentle gravitational pull toward mouse cursor
+            const dxMouse = mouse.x - n.x;
+            const dyMouse = mouse.y - n.y;
+            const distMouse = Math.hypot(dxMouse, dyMouse);
+            if (distMouse < mouse.radius && distMouse > 1) {
+              const pull = (1 - distMouse / mouse.radius) * 0.025;
+              n.x += dxMouse * pull;
+              n.y += dyMouse * pull;
+            }
+          }
+
+          // Connect nearby nodes
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 130) {
+              const alpha = (1 - dist / 130) * 0.22;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = (n.isAmber || m.isAmber)
+                ? `rgba(217, 119, 6, ${alpha})`
+                : `rgba(37, 99, 235, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          // Connect nodes directly to cursor when nearby
+          const distCursor = Math.hypot(mouse.x - n.x, mouse.y - n.y);
+          if (distCursor < mouse.radius) {
+            const alpha = (1 - distCursor / mouse.radius) * 0.38;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = n.isAmber
+              ? `rgba(217, 119, 6, ${alpha})`
+              : `rgba(37, 99, 235, ${alpha})`;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+
+          // Draw node point
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+          ctx.fillStyle = n.isAmber
+            ? 'rgba(217, 119, 6, 0.55)'
+            : 'rgba(37, 99, 235, 0.45)';
+          ctx.fill();
+        }
+
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(draw);
+        }
+      }
+
+      draw();
+    })();
   </script>
 
 </body>
