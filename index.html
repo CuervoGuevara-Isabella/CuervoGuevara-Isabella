@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Isabella Cuervo — Portfolio</title>
+  <title>Isabella Cuervo Guevara — Portfolio</title>
   <style>
     :root {
       --bg-page: #f4f6f9;
@@ -83,11 +83,11 @@
       }
     }
 
-    /* Sticky Top Navigation */
+    /* Sticky Top Navigation (Distinct Cool Slate-Blue Tint) */
     .navbar {
-      background-color: rgba(255, 255, 255, 0.92);
+      background-color: rgba(235, 241, 248, 0.94);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid #cbd5e1;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -106,7 +106,7 @@
 
     .nav-brand {
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--text-main);
       background: none;
       border: none;
@@ -117,13 +117,16 @@
       gap: 0.55rem;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      transform: rotate(45deg);
-      background-color: var(--amber-primary);
-      display: inline-block;
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background-color: var(--blue-primary);
+      color: #ffffff;
+      flex-shrink: 0;
     }
 
     .nav-tabs {
@@ -146,7 +149,7 @@
     }
 
     .tab-btn:hover {
-      background-color: var(--blue-light);
+      background-color: #ffffff;
       color: var(--blue-primary);
     }
 
@@ -238,18 +241,7 @@
       border-bottom-right-radius: 4px;
     }
 
-    .tech-tag {
-      position: absolute;
-      top: 1rem;
-      right: 1.25rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      opacity: 0.65;
-    }
-
-    /* Visible Image Placeholder Styling (shows until file is uploaded) */
+    /* Visible Image Placeholder Styling */
     .img-slot {
       position: relative;
       background-color: var(--blue-light);
@@ -296,7 +288,7 @@
 
     .about-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 2.25rem;
       padding-bottom: 2rem;
       border-bottom: 1px solid var(--border-subtle);
@@ -309,46 +301,39 @@
       outline: 3px solid var(--blue-primary);
       outline-offset: 3px;
       flex-shrink: 0;
+      margin-top: 0.35rem;
     }
 
     .about-intro h1 {
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin: 0 0 0.45rem 0;
+      margin: 0 0 0.5rem 0;
     }
 
     .badge-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
     }
 
     .role-badge {
       background-color: var(--blue-light);
       color: var(--blue-dark);
       border: 1px solid var(--blue-border);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 0.2rem 0.7rem;
-      border-radius: 999px;
-    }
-
-    .status-badge {
-      background-color: var(--amber-light);
-      color: var(--amber-dark);
-      border: 1px solid var(--amber-border);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.2rem 0.7rem;
+      padding: 0.25rem 0.8rem;
       border-radius: 999px;
     }
 
     .about-intro p {
       color: var(--text-muted);
-      margin: 0 0 1.25rem 0;
-      max-width: 58ch;
+      margin: 0 0 1.35rem 0;
+      max-width: 62ch;
+      font-size: 0.97rem;
+      line-height: 1.7;
     }
 
     .contact-links {
@@ -364,7 +349,7 @@
       color: var(--blue-primary);
       background-color: var(--blue-light);
       border: 1px solid var(--blue-border);
-      padding: 0.35rem 0.85rem;
+      padding: 0.38rem 0.9rem;
       border-radius: 6px;
       transition: all 0.15s ease;
     }
@@ -372,6 +357,18 @@
     .contact-links a:hover {
       background-color: var(--blue-primary);
       color: #ffffff;
+    }
+
+    .contact-links a.resume-btn {
+      background-color: var(--amber-light);
+      color: var(--amber-dark);
+      border-color: var(--amber-border);
+    }
+
+    .contact-links a.resume-btn:hover {
+      background-color: var(--amber-primary);
+      color: #ffffff;
+      border-color: var(--amber-primary);
     }
 
     /* Skills Section inside About */
@@ -398,14 +395,14 @@
       background-color: var(--bg-page);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
-      padding: 1rem 1.15rem;
+      padding: 1.1rem 1.15rem;
     }
 
     .skill-group h4 {
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--text-main);
-      margin: 0 0 0.6rem 0;
+      margin: 0 0 0.75rem 0;
       display: flex;
       align-items: center;
       gap: 0.45rem;
@@ -418,10 +415,70 @@
       background-color: var(--amber-primary);
     }
 
+    /* 3-Step Language Proficiency Bars */
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .lang-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.3rem;
+    }
+
+    .lang-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .lang-level {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    .lang-level.elementary {
+      color: var(--amber-dark);
+    }
+
+    .lang-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .lang-step {
+      height: 7px;
+      border-radius: 3px;
+      background-color: #dbe4f0;
+    }
+
+    .lang-step.filled-blue {
+      background-color: var(--blue-primary);
+    }
+
+    .lang-step.filled-amber {
+      background-color: var(--amber-primary);
+    }
+
+    .lang-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
     .skill-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .skill-tags span {
@@ -430,7 +487,7 @@
       color: var(--text-main);
       font-size: 0.82rem;
       font-weight: 500;
-      padding: 0.2rem 0.55rem;
+      padding: 0.25rem 0.6rem;
       border-radius: 5px;
     }
 
@@ -714,6 +771,7 @@
     @media (max-width: 720px) {
       .about-top {
         flex-direction: column;
+        align-items: center;
         text-align: center;
       }
       .badge-row, .contact-links {
@@ -730,9 +788,6 @@
       }
       .article-card, .about-card {
         padding: 1.5rem;
-      }
-      .tech-tag {
-        display: none;
       }
     }
   </style>
@@ -778,7 +833,13 @@
   <nav class="navbar">
     <div class="nav-container">
       <button class="nav-brand" onclick="switchTab('about')">
-        <span class="brand-dot"></span> Isabella Cuervo
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+        </span>
+        Isabella Cuervo Guevara
       </button>
       <div class="nav-tabs" role="tablist">
         <button class="tab-btn active" data-tab="about" onclick="switchTab('about')">About</button>
@@ -796,61 +857,104 @@
          ========================================== -->
     <section id="about" class="tab-panel active">
       <div class="about-card tech-frame">
-        <span class="tech-tag">PROFILE // 00</span>
         <div class="about-top">
           <!-- Space for Your Own Picture -->
           <div class="img-slot profile-slot">
             <span class="img-slot-label">Your Photo<br>(profile.jpg)</span>
-            <img src="profile.jpg" alt="Portrait of Isabella Cuervo" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            <img src="profile.jpg" alt="Portrait of Isabella Cuervo Guevara" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
           </div>
 
           <div class="about-intro">
-            <h1>Isabella Cuervo</h1>
+            <h1>Isabella Cuervo Guevara</h1>
             <div class="badge-row">
-              <span class="role-badge">Computer Science Major & Creative Writing Minor · Rowan University</span>
-              <span class="status-badge">Open to Research, CS & Publishing Opportunities</span>
+              <span class="role-badge">Computer Science Major with a Creative Writing Minor Student at Rowan University</span>
             </div>
             <p>
-              Write a concise 3–4 sentence introduction here. Explain what kind of problems you solve, the domain you specialize in, and what drives your work. Keep it specific and readable for someone visiting your page for the first time.
+              The first thing I’d like you to know about my academic path is that studying two different disciplines—one in STEM and another in the liberal arts—felt completely intentional to me. When it comes to Computer Science, I am passionate about the data analytics, AI, and Human-Computer Interaction fields. The potential we have to harness large amounts of data to study assistive systems and make them more accessible is valuable and close to my heart. Additionally, studying the ethics behind AI models and working in AI alignment is something I would like to be involved in researching. The other academic path I am pursuing, Creative Writing, is deeply connected to my avid reading habits since I was a little kid and the beauty of making people feel seen on the pages of a book. I have written fiction, non-fiction, poetry, and personal essays, with my first publication of a non-fiction essay titled "Storing of Faded Memories" in <em>Avant Literary Magazine</em>.
             </p>
             <div class="contact-links">
-              <a href="mailto:you@example.com">Email</a>
-              <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
-              <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:cuervo77@rowan.edu">Email</a>
+              <a href="https://github.com/CuervoGuevara-Isabella" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://www.linkedin.com/in/isabella-cuervo-guevara-774a90283" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="resume.pdf" class="resume-btn" target="_blank" rel="noopener">Resume</a>
             </div>
           </div>
         </div>
 
         <!-- Skills Section -->
         <div class="skills-section">
-          <h3>// Core Skills & Tools</h3>
+          <h3>// Core Skills &amp; Tools</h3>
           <div class="skills-grid">
+
+            <!-- Square 1: Languages (3-Step Progress Bars) -->
             <div class="skill-group">
-              <h4><span></span> Languages & Core</h4>
-              <div class="skill-tags">
-                <span>Python</span>
-                <span>SQL</span>
-                <span>JavaScript</span>
-                <span>C++</span>
+              <h4><span></span> Languages</h4>
+              <div class="lang-list">
+                <div>
+                  <div class="lang-item-top">
+                    <span class="lang-name">Spanish</span>
+                    <span class="lang-level">Proficient</span>
+                  </div>
+                  <div class="lang-steps" aria-label="Spanish: Proficient (3 of 3)">
+                    <div class="lang-step filled-blue"></div>
+                    <div class="lang-step filled-blue"></div>
+                    <div class="lang-step filled-blue"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="lang-item-top">
+                    <span class="lang-name">English</span>
+                    <span class="lang-level">Proficient</span>
+                  </div>
+                  <div class="lang-steps" aria-label="English: Proficient (3 of 3)">
+                    <div class="lang-step filled-blue"></div>
+                    <div class="lang-step filled-blue"></div>
+                    <div class="lang-step filled-blue"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="lang-item-top">
+                    <span class="lang-name">American Sign Language</span>
+                    <span class="lang-level elementary">Elementary</span>
+                  </div>
+                  <div class="lang-steps" aria-label="American Sign Language: Elementary (1 of 3)">
+                    <div class="lang-step filled-amber"></div>
+                    <div class="lang-step"></div>
+                    <div class="lang-step"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="lang-scale">
+                <span>1: Elementary</span>
+                <span>2: Intermediate</span>
+                <span>3: Proficient</span>
               </div>
             </div>
+
+            <!-- Square 2: CS Systems and Tools -->
             <div class="skill-group">
-              <h4><span></span> Systems & Infrastructure</h4>
+              <h4><span></span> CS Systems &amp; Tools</h4>
               <div class="skill-tags">
-                <span>PostgreSQL</span>
-                <span>Linux</span>
-                <span>Docker</span>
+                <span>Java</span>
+                <span>Microsoft 365</span>
                 <span>Git</span>
+                <span>Excel Data Modeling</span>
+                <span>Power BI</span>
               </div>
             </div>
+
+            <!-- Square 3: Writing and Liberal Arts -->
             <div class="skill-group">
-              <h4><span></span> Analysis & Domain</h4>
+              <h4><span></span> Writing &amp; Liberal Arts</h4>
               <div class="skill-tags">
-                <span>Data Modeling</span>
-                <span>API Design</span>
-                <span>Technical & Creative Writing</span>
+                <span>Text Editing &amp; Revisions</span>
+                <span>Canva Pro</span>
+                <span>Longform Layouts &amp; Design</span>
               </div>
             </div>
+
           </div>
         </div>
       </div>
@@ -882,7 +986,7 @@
           </div>
           <div class="project-footer">
             <span class="project-tech">Rust · Systems</span>
-            <a href="https://github.com/yourusername/project-1" class="project-link" target="_blank" rel="noopener">View Code →</a>
+            <a href="https://github.com/CuervoGuevara-Isabella/project-1" class="project-link" target="_blank" rel="noopener">View Code →</a>
           </div>
         </article>
 
@@ -902,7 +1006,7 @@
           </div>
           <div class="project-footer">
             <span class="project-tech">Go · PostgreSQL</span>
-            <a href="https://github.com/yourusername/project-2" class="project-link" target="_blank" rel="noopener">View Code →</a>
+            <a href="https://github.com/CuervoGuevara-Isabella/project-2" class="project-link" target="_blank" rel="noopener">View Code →</a>
           </div>
         </article>
 
@@ -922,7 +1026,7 @@
           </div>
           <div class="project-footer">
             <span class="project-tech">Python · TimescaleDB</span>
-            <a href="https://github.com/yourusername/project-3" class="project-link" target="_blank" rel="noopener">View Code →</a>
+            <a href="https://github.com/CuervoGuevara-Isabella/project-3" class="project-link" target="_blank" rel="noopener">View Code →</a>
           </div>
         </article>
 
@@ -942,7 +1046,7 @@
           </div>
           <div class="project-footer">
             <span class="project-tech">TypeScript · HTML/CSS</span>
-            <a href="https://github.com/yourusername/project-4" class="project-link" target="_blank" rel="noopener">View Code →</a>
+            <a href="https://github.com/CuervoGuevara-Isabella/project-4" class="project-link" target="_blank" rel="noopener">View Code →</a>
           </div>
         </article>
       </div>
@@ -957,6 +1061,7 @@
         <p>Roles, engineering ownership, and measurable outcomes.</p>
       </div>
 
+      <!-- Experience Item 1 -->
       <article class="exp-card">
         <div class="img-slot exp-logo-slot">
           <span class="img-slot-label">Logo<br>(logo-1.png)</span>
@@ -976,6 +1081,7 @@
         </div>
       </article>
 
+      <!-- Experience Item 2 -->
       <article class="exp-card">
         <div class="img-slot exp-logo-slot">
           <span class="img-slot-label">Logo<br>(logo-2.png)</span>
@@ -1001,10 +1107,11 @@
          ========================================== -->
     <section id="opinion" class="tab-panel">
       <article class="article-card tech-frame">
-        <span class="article-meta">Essay & Commentary</span>
+        <span class="article-meta">Essay &amp; Commentary</span>
         <h1>Why Boring Architecture Beats Premature Microservices</h1>
-        <div class="article-byline">By Isabella Cuervo · Published November 2026</div>
+        <div class="article-byline">By Isabella Cuervo Guevara · Published November 2026</div>
 
+        <!-- Space for Opinion Article Picture -->
         <div class="img-slot article-img-slot">
           <span class="img-slot-label">Article Featured Picture (article-cover.jpg)</span>
           <img src="article-cover.jpg" alt="Diagram or illustration supporting the opinion article" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
@@ -1040,7 +1147,7 @@
     </section>
 
     <footer>
-      Isabella Cuervo · Hosted on GitHub Pages
+      Isabella Cuervo Guevara · Hosted on GitHub Pages
     </footer>
 
   </main>
