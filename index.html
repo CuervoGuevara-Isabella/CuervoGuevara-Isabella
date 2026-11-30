@@ -83,7 +83,7 @@
       }
     }
 
-    /* Sticky Top Navigation (Distinct Cool Slate-Blue Tint) */
+    /* Sticky Top Navigation */
     .navbar {
       background-color: rgba(235, 241, 248, 0.94);
       backdrop-filter: blur(8px);
@@ -294,28 +294,47 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .profile-slot {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      outline: 3px solid var(--blue-primary);
-      outline-offset: 3px;
+    /* Squared Headshot with Delicate CS Circuit Frame */
+    .profile-cs-wrapper {
+      position: relative;
+      padding: 10px;
       flex-shrink: 0;
-      margin-top: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .profile-cs-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .profile-slot {
+      width: 156px;
+      height: 156px;
+      border-radius: 16px;
+      border: 2px dashed var(--blue-border);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+    }
+
+    .profile-slot.has-img {
+      border: 2px solid var(--blue-primary);
     }
 
     .about-intro h1 {
       font-size: 1.95rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin: 0 0 0.5rem 0;
+      margin: 0 0 0.6rem 0;
     }
 
     .badge-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.1rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
     }
 
     .role-badge {
@@ -324,8 +343,27 @@
       border: 1px solid var(--blue-border);
       font-size: 0.85rem;
       font-weight: 600;
-      padding: 0.25rem 0.8rem;
+      padding: 0.25rem 0.85rem;
       border-radius: 999px;
+    }
+
+    .uni-badge {
+      background-color: var(--amber-light);
+      color: var(--amber-dark);
+      border: 1px solid var(--amber-border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.24rem 0.85rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .uni-dot {
+      font-size: 1.1rem;
+      line-height: 1;
+      color: var(--amber-primary);
     }
 
     .about-intro p {
@@ -548,38 +586,46 @@
     }
 
     .project-square h3 {
-      font-size: 1.15rem;
-      margin: 0 0 0.5rem 0;
+      font-size: 1.12rem;
+      line-height: 1.35;
+      margin: 0 0 0.55rem 0;
       color: var(--text-main);
     }
 
     .project-square p {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      margin: 0 0 1.25rem 0;
+      margin: 0 0 0.85rem 0;
+      line-height: 1.6;
     }
 
     .project-footer {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      flex-direction: column;
+      gap: 0.65rem;
       padding-top: 0.9rem;
       border-top: 1px solid var(--border-subtle);
+      margin-top: 0.4rem;
     }
 
     .project-tech {
-      font-size: 0.8rem;
+      align-self: flex-start;
+      font-size: 0.79rem;
       font-weight: 600;
       color: var(--blue-dark);
       background-color: var(--blue-light);
-      padding: 0.2rem 0.55rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 4px;
     }
 
+    .project-links-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+    }
+
     .project-link {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--blue-primary);
       text-decoration: none;
@@ -774,7 +820,10 @@
         align-items: center;
         text-align: center;
       }
-      .badge-row, .contact-links {
+      .badge-row {
+        align-items: center;
+      }
+      .contact-links {
         justify-content: center;
       }
       .skills-grid {
@@ -858,16 +907,32 @@
     <section id="about" class="tab-panel active">
       <div class="about-card tech-frame">
         <div class="about-top">
-          <!-- Space for Your Own Picture -->
-          <div class="img-slot profile-slot">
-            <span class="img-slot-label">Your Photo<br>(profile.jpg)</span>
-            <img src="profile.jpg" alt="Portrait of Isabella Cuervo Guevara" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+          <!-- Squared Headshot with Delicate Non-Interactive CS Circuit Border -->
+          <div class="profile-cs-wrapper">
+            <svg class="profile-cs-svg" viewBox="0 0 176 176" fill="none" aria-hidden="true">
+              <!-- Top-Left Blue Bracket & Node -->
+              <path d="M 4 44 L 4 14 Q 4 4 14 4 L 44 4" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="48" cy="4" r="2.5" fill="#2563eb"/>
+              <circle cx="4" cy="48" r="2.5" fill="#2563eb"/>
+              <!-- Bottom-Right Amber Bracket & Node -->
+              <path d="M 172 132 L 172 162 Q 172 172 162 172 L 132 172" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="128" cy="172" r="2.5" fill="#d97706"/>
+              <circle cx="172" cy="128" r="2.5" fill="#d97706"/>
+              <!-- Top-Right & Bottom-Left Subtle Trace Ticks -->
+              <path d="M 152 4 L 166 4 Q 172 4 172 10 L 172 24" stroke="#93c5fd" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M 24 172 L 10 172 Q 4 172 4 166 L 4 152" stroke="#fcd34d" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <div class="img-slot profile-slot">
+              <span class="img-slot-label">Your Photo<br>(profile.jpg)</span>
+              <img src="profile.jpg" alt="Portrait of Isabella Cuervo Guevara" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+            </div>
           </div>
 
           <div class="about-intro">
             <h1>Isabella Cuervo Guevara</h1>
             <div class="badge-row">
-              <span class="role-badge">Computer Science Major with a Creative Writing Minor Student at Rowan University</span>
+              <span class="role-badge">B.S. in Computer Science Major with a Creative Writing Minor Student</span>
+              <span class="uni-badge">Rowan University <span class="uni-dot">•</span> Glassboro, New Jersey</span>
             </div>
             <p>
               The first thing I’d like you to know about my academic path is that studying two different disciplines—one in STEM and another in the liberal arts—felt completely intentional to me. When it comes to Computer Science, I am passionate about the data analytics, AI, and Human-Computer Interaction fields. The potential we have to harness large amounts of data to study assistive systems and make them more accessible is valuable and close to my heart. Additionally, studying the ethics behind AI models and working in AI alignment is something I would like to be involved in researching. The other academic path I am pursuing, Creative Writing, is deeply connected to my avid reading habits since I was a little kid and the beauty of making people feel seen on the pages of a book. I have written fiction, non-fiction, poetry, and personal essays, with my first publication of a non-fiction essay titled "Storing of Faded Memories" in <em>Avant Literary Magazine</em>.
@@ -966,7 +1031,7 @@
     <section id="projects" class="tab-panel">
       <div class="panel-header">
         <h2>Selected Projects</h2>
-        <p>Concrete systems, tools, and experiments built from scratch.</p>
+        <p>Some of the projects I have been involved in are contained here.</p>
       </div>
 
       <div class="projects-grid">
@@ -975,18 +1040,27 @@
           <div>
             <div class="project-top">
               <span class="project-number">PRJ // 01</span>
-              <span class="project-year">2026</span>
+              <span class="project-year">2023</span>
             </div>
             <div class="img-slot project-img-slot">
               <span class="img-slot-label">Project 1 Picture (project-1.jpg)</span>
-              <img src="project-1.jpg" alt="Project 1 preview" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+              <img src="project-1.jpg" alt="Nutri-Traffic Light synthetic biology project" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
             </div>
-            <h3>Write-Ahead Log Storage Engine</h3>
-            <p>Built a crash-safe key-value storage engine featuring segmented log rotation and CRC32 checksum verification. Traded slightly higher write amplification for deterministic recovery under 150ms after power loss.</p>
+            <h3>SynBio Boot Camp 3.0 by The Bridge Biofoundry | Nutri-Traffic Light: Nutrient Detector in Soils</h3>
+            <p>
+              For this biotechnology hackathon, alongside my teammates, I built a biotechnology construct—an engineered DNA sequence placed onto a vector so genetic material can be introduced into a target cell, replicated, and expressed. This construct detects and addresses deficiencies of essential nutrients in agricultural soils: nitrogen, phosphorus, and potassium.
+            </p>
+            <p>
+              Applied genomic and protein searching and construction tools including BioCyc, iGEM Registry of Standard Biological Parts, Benchling, UniProt, BLAST, PubChem, Enzyme databases, and BioBricks. We presented an entrepreneurship model for small-scale farming, receiving nominations in Food/Agriculture, Environment, and Bioentrepreneurship and winning a gold medal among 500 university and high school students across Latin America.
+            </p>
           </div>
           <div class="project-footer">
-            <span class="project-tech">Rust · Systems</span>
-            <a href="https://github.com/CuervoGuevara-Isabella/project-1" class="project-link" target="_blank" rel="noopener">View Code →</a>
+            <span class="project-tech">Genomic &amp; Protein Searching Tools · Entrepreneurship</span>
+            <div class="project-links-group">
+              <a href="https://youtu.be/9vrd2X2cBlk?si=Y5WI62Dn6exCX9-A" class="project-link" target="_blank" rel="noopener">Project Video →</a>
+              <a href="https://www.linkedin.com/pulse/synbio-bootcamp-30-inspiring-latin-american-youth" class="project-link" target="_blank" rel="noopener">Bootcamp Feature →</a>
+              <a href="https://synbiolatam.com/" class="project-link" target="_blank" rel="noopener">SynBio Latam →</a>
+            </div>
           </div>
         </article>
 
@@ -999,14 +1073,19 @@
             </div>
             <div class="img-slot project-img-slot">
               <span class="img-slot-label">Project 2 Picture (project-2.jpg)</span>
-              <img src="project-2.jpg" alt="Project 2 preview" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+              <img src="project-2.jpg" alt="Interactive Clock and Scrollbox LED display" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
             </div>
-            <h3>Postgres Lock Contention Profiler</h3>
-            <p>A lightweight monitoring daemon that queries system lock tables to detect cascading transaction blocks before connection pools exhaust, isolating a recurring hourly deadlock in batch checkout jobs.</p>
+            <h3>Interactive Clock and Scrollbox</h3>
+            <p>
+              For a Computer Lab Techniques course, my teammate Danixa Acosta and I developed an interactive LED clock with multiple modes: 12-hour and 24-hour formats, current date in DD/MM/YY format, a display test switching background and text colors, a secondary time zone view, left-to-right message scrolling, and custom patterns built from individual LED lights, such as a staircase graphic.
+            </p>
+            <p>
+              For the Scrollbox, we expanded our text message scroller to let users control scrolling speed, reverse direction, flip the message upside down, blink the display, or input a custom message of their own choosing.
+            </p>
           </div>
           <div class="project-footer">
-            <span class="project-tech">Go · PostgreSQL</span>
-            <a href="https://github.com/CuervoGuevara-Isabella/project-2" class="project-link" target="_blank" rel="noopener">View Code →</a>
+            <span class="project-tech">ELVIS · Linux Shell · Programming · Git</span>
+            <a href="https://github.com/CuervoGuevara-Isabella" class="project-link" target="_blank" rel="noopener">View on GitHub →</a>
           </div>
         </article>
 
@@ -1021,12 +1100,12 @@
               <span class="img-slot-label">Project 3 Picture (project-3.jpg)</span>
               <img src="project-3.jpg" alt="Project 3 preview" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
             </div>
-            <h3>Transit Delay Telemetry Pipeline</h3>
-            <p>Ingested real-time GTFS-RT vehicle feeds into a partitioned time-series database to measure route bunching and schedule drift across 40 municipal bus lines.</p>
+            <h3>Project Three Title</h3>
+            <p>Add your description for Project 3 here—name the tools, dataset, or system you built and what problem it solved.</p>
           </div>
           <div class="project-footer">
-            <span class="project-tech">Python · TimescaleDB</span>
-            <a href="https://github.com/CuervoGuevara-Isabella/project-3" class="project-link" target="_blank" rel="noopener">View Code →</a>
+            <span class="project-tech">Tools &amp; Stack</span>
+            <a href="https://github.com/CuervoGuevara-Isabella" class="project-link" target="_blank" rel="noopener">View Code →</a>
           </div>
         </article>
 
@@ -1041,12 +1120,12 @@
               <span class="img-slot-label">Project 4 Picture (project-4.jpg)</span>
               <img src="project-4.jpg" alt="Project 4 preview" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
             </div>
-            <h3>Local-First Markdown Knowledge Graph</h3>
-            <p>Created a zero-dependency static site compiler that parses bidirectional links across local notes and renders an interactive SVG dependency map in the browser.</p>
+            <h3>Project Four Title</h3>
+            <p>Add your description for Project 4 here—name the tools, dataset, or system you built and what problem it solved.</p>
           </div>
           <div class="project-footer">
-            <span class="project-tech">TypeScript · HTML/CSS</span>
-            <a href="https://github.com/CuervoGuevara-Isabella/project-4" class="project-link" target="_blank" rel="noopener">View Code →</a>
+            <span class="project-tech">Tools &amp; Stack</span>
+            <a href="https://github.com/CuervoGuevara-Isabella" class="project-link" target="_blank" rel="noopener">View Code →</a>
           </div>
         </article>
       </div>
@@ -1069,11 +1148,11 @@
         </div>
         <div class="exp-body">
           <div class="exp-header">
-            <h3>Software Engineer</h3>
+            <h3>Role Title</h3>
             <span class="exp-date">2024 – Present</span>
           </div>
           <div class="exp-company">Organization Name · Location</div>
-          <p>Redesigned the core event ingestion service handling 40,000 messages per second by batching disk flushes and introducing bounded worker queues, reducing p99 write latency from 420ms to 65ms.</p>
+          <p>Describe your responsibilities, technical tools used, and measurable results for this role.</p>
           <div class="img-slot exp-photo-slot">
             <span class="img-slot-label">Role / System Photo (exp-1.jpg)</span>
             <img src="exp-1.jpg" alt="Work sample or photo for Role 1" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
@@ -1089,11 +1168,11 @@
         </div>
         <div class="exp-body">
           <div class="exp-header">
-            <h3>Systems Engineering Intern</h3>
-            <span class="exp-date">Summer 2023</span>
+            <h3>Role Title</h3>
+            <span class="exp-date">2023</span>
           </div>
           <div class="exp-company">Previous Organization · Location</div>
-          <p>Automated hardware validation scripts for bare-metal server provisioning, catching misconfigured storage controllers prior to deployment and eliminating 4 hours of manual triage per week.</p>
+          <p>Describe your responsibilities, technical tools used, and measurable results for this role.</p>
           <div class="img-slot exp-photo-slot">
             <span class="img-slot-label">Role / System Photo (exp-2.jpg)</span>
             <img src="exp-2.jpg" alt="Work sample or photo for Role 2" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
@@ -1108,7 +1187,7 @@
     <section id="opinion" class="tab-panel">
       <article class="article-card tech-frame">
         <span class="article-meta">Essay &amp; Commentary</span>
-        <h1>Why Boring Architecture Beats Premature Microservices</h1>
+        <h1>Your Opinion Article Title Here</h1>
         <div class="article-byline">By Isabella Cuervo Guevara · Published November 2026</div>
 
         <!-- Space for Opinion Article Picture -->
@@ -1119,28 +1198,23 @@
 
         <div class="article-content">
           <p>
-            Early-stage engineering teams frequently split a single coherent domain into a dozen networked services before they understand their own data boundaries. What begins as an effort to isolate deployments quickly turns into distributed state management, cascading timeouts, and duplicated schema migrations.
+            Replace this sample text with your opinion essay. Open with your main argument clearly and concisely so readers immediately understand your perspective.
           </p>
 
           <div class="article-callout">
-            Every network boundary you introduce converts an in-memory function call—which fails deterministically in nanoseconds—into a partial failure mode with retry storms and clock skew.
+            Highlight a central takeaway or thesis sentence from your article inside this callout block.
           </div>
 
           <p>
-            Starting with a well-structured modular monolith backed by a single relational database preserves ACID transactions across core workflows. When a specific workload genuinely outgrows vertical scaling—such as high-throughput telemetry ingestion or media transcoding—you can extract that single component with empirical latency data rather than guesswork.
-          </p>
-
-          <p>
-            Replace this sample essay with your own perspective. Take a clear stance on a technical tradeoff, policy question, or industry practice, and back up your argument with concrete examples and the references below.
+            Develop your supporting points with concrete examples from computer science, AI ethics, accessibility, or creative writing, and list your sources in the references section below.
           </p>
         </div>
 
         <div class="references-box">
           <h3>References</h3>
           <ol>
-            <li>Martin Fowler, <em>MonolithFirst</em> (2015). <a href="https://martinfowler.com/bliki/MonolithFirst.html" target="_blank" rel="noopener">https://martinfowler.com/bliki/MonolithFirst.html</a></li>
-            <li>Peter Deutsch &amp; James Gosling, <em>Fallacies of Distributed Computing</em>, Sun Microsystems Laboratories (1994).</li>
-            <li>Frank McSherry, Michael Isard, &amp; Derek G. Murray, <em>Scalability! But at what COST?</em>, HotOS XV (2015).</li>
+            <li>Author Last Name, First Name, <em>Title of Source</em> (Year). <a href="https://example.com" target="_blank" rel="noopener">https://example.com</a></li>
+            <li>Author Last Name, First Name, <em>Second Reference Title</em> (Year).</li>
           </ol>
         </div>
       </article>
@@ -1237,7 +1311,6 @@
             if (n.x < 0 || n.x > width) n.vx *= -1;
             if (n.y < 0 || n.y > height) n.vy *= -1;
 
-            // Gentle gravitational pull toward mouse cursor
             const dxMouse = mouse.x - n.x;
             const dyMouse = mouse.y - n.y;
             const distMouse = Math.hypot(dxMouse, dyMouse);
@@ -1248,7 +1321,6 @@
             }
           }
 
-          // Connect nearby nodes
           for (let j = i + 1; j < nodes.length; j++) {
             const m = nodes[j];
             const dist = Math.hypot(n.x - m.x, n.y - m.y);
@@ -1265,7 +1337,6 @@
             }
           }
 
-          // Connect nodes directly to cursor when nearby
           const distCursor = Math.hypot(mouse.x - n.x, mouse.y - n.y);
           if (distCursor < mouse.radius) {
             const alpha = (1 - distCursor / mouse.radius) * 0.38;
@@ -1279,7 +1350,6 @@
             ctx.stroke();
           }
 
-          // Draw node point
           ctx.beginPath();
           ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
           ctx.fillStyle = n.isAmber
