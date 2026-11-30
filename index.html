@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name — Systems & Software</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #555555;
+      --border: #e2e2e2;
+      --accent: #0055cc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --text: #ededed;
+        --muted: #999999;
+        --border: #2a2a2a;
+        --accent: #58a6ff;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 17px;
+      max-width: 65ch;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      margin-bottom: 3.5rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem 0;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 1.25rem 0;
+    }
+    nav a {
+      margin-right: 1.25rem;
+      font-size: 0.95rem;
+    }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin: 3rem 0 1.5rem 0;
+    }
+    .entry {
+      margin-bottom: 2.25rem;
+    }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .entry-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .entry-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    p {
+      margin: 0 0 1rem 0;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Alex Rivera</h1>
+    <p class="subtitle">Backend engineer focused on distributed storage, query execution, and keeping production systems boring.</p>
+    <nav>
+      <a href="https://github.com/yourusername">GitHub</a>
+      <a href="mailto:you@domain.com">Email</a>
+      <a href="/resume.pdf">Resume (PDF)</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Selected Work</h2>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title"><a href="https://github.com/yourusername/wal-engine">Write-Ahead Log & Recovery Engine</a></span>
+          <span class="entry-meta">Rust · 2026</span>
+        </div>
+        <p>Built a crash-safe storage engine implementing segmented log rotation and CRC32 checksum verification. I traded higher write amplification on small payloads for deterministic recovery times under 150ms after simulated power loss.</p>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title"><a href="https://github.com/yourusername/pg-lock-monitor">Postgres Lock Contention Profiler</a></span>
+          <span class="entry-meta">Go, PostgreSQL · 2025</span>
+        </div>
+        <p>A lightweight daemon that polls <code>pg_locks</code> and <code>pg_stat_activity</code> to catch cascading transaction blocks before connection pools exhaust. Tracked down a deadlocking batch job in production that was stalling checkout writes for 12 seconds every hour.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Notes & Writing</h2>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title"><a href="https://github.com/yourusername/notes/blob/main/raft-split-brain.md">Debugging a Split-Brain Edge Case in Raft</a></span>
+          <span class="entry-meta">Technical Note</span>
+        </div>
+        <p>How asymmetric network partitions caused stale leader reads in our test cluster, and why implementing ReadIndex fixed it without sacrificing throughput.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Built with plain HTML and CSS. Last updated November 2026.
+  </footer>
+
+</body>
+</html>
