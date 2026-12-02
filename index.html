@@ -718,8 +718,10 @@
     .article-card {
       background-color: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--blue-primary);
       border-radius: 12px;
       padding: 2.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
 
     .article-meta {
@@ -733,19 +735,34 @@
       border: 1px solid var(--amber-border);
       padding: 0.2rem 0.65rem;
       border-radius: 4px;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.95rem;
     }
 
     .article-card h1 {
-      font-size: 1.75rem;
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.25;
-      margin: 0 0 0.6rem 0;
+      color: var(--text-main);
+      margin: 0 0 0.55rem 0;
+    }
+
+    .article-subtitle {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--blue-dark);
+      margin: 0 0 0.85rem 0;
     }
 
     .article-byline {
       font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 1.5rem;
+      padding-bottom: 1.35rem;
+      margin-bottom: 1.6rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .article-img-slot {
@@ -756,22 +773,24 @@
     }
 
     .article-content {
-      max-width: 66ch;
-      font-size: 1.02rem;
-      line-height: 1.75;
+      max-width: 68ch;
+      font-size: 1.01rem;
+      line-height: 1.78;
+      color: var(--text-main);
     }
 
     .article-content p {
-      margin: 0 0 1.2rem 0;
+      margin: 0 0 1.25rem 0;
     }
 
     .article-callout {
       background-color: var(--blue-light);
       border-left: 4px solid var(--amber-primary);
-      padding: 1rem 1.25rem;
+      padding: 1.05rem 1.3rem;
       border-radius: 0 8px 8px 0;
-      margin: 1.5rem 0;
-      font-weight: 500;
+      margin: 1.65rem 0;
+      font-weight: 600;
+      font-size: 1.04rem;
       color: var(--text-main);
     }
 
@@ -786,26 +805,39 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-main);
-      margin: 0 0 0.85rem 0;
+      margin: 0 0 1rem 0;
     }
 
-    .references-box ol {
+    .references-list {
+      list-style: none;
       margin: 0;
-      padding-left: 1.25rem;
+      padding: 0;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      line-height: 1.6;
     }
 
-    .references-box li {
-      margin-bottom: 0.55rem;
+    .references-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+      word-break: break-word;
     }
 
-    .references-box a {
+    .ref-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      color: var(--blue-dark);
+      flex-shrink: 0;
+    }
+
+    .references-list a {
       color: var(--blue-primary);
       text-decoration: none;
     }
 
-    .references-box a:hover {
+    .references-list a:hover {
       text-decoration: underline;
     }
 
@@ -1201,8 +1233,9 @@
     <section id="opinion" class="tab-panel">
       <article class="article-card tech-frame">
         <span class="article-meta">Essay &amp; Commentary</span>
-        <h1>Your Opinion Article Title Here</h1>
-        <div class="article-byline">By Isabella Cuervo Guevara · Published November 2026</div>
+        <h1>Are Your Screen Time Limits Not Working? You Are Not Alone.</h1>
+        <h2 class="article-subtitle">The Need for Social Media Companies to Address Attention-Capture Damaging Patterns</h2>
+        <div class="article-byline">By Isabella Cuervo Guevara · Published December 2026</div>
 
         <!-- Space for Opinion Article Picture -->
         <div class="img-slot article-img-slot">
@@ -1212,23 +1245,89 @@
 
         <div class="article-content">
           <p>
-            Replace this sample text with your opinion essay. Open with your main argument clearly and concisely so readers immediately understand your perspective.
+            The shift back to foldable phones or “dumbphones,” a term coined by some for minimalist devices with basic features such as calling and texting, is not a coincidence in an era where digital phones hold every single aspect of our lives, and as we attach more functions to these devices, they become almost inseparable extensions of ourselves. This rise has also been complemented by the promotion of screen-time-limiting apps such as Qustodio, Screenzen, or smartphones’ built-in screen-time tracking tools. Some physical tools are also available, ranging from “cell phone jails”—a physical lockable container that holds a phone so it cannot be accessed for a customized period of time or without a key—to the booming “Brick”—a commercial device in the form of a square brick that you tap your phone to in order to block distracting apps.
+          </p>
+
+          <p>
+            According to Roffarello et al. (2025), nowadays, many users feel conflicted about the amount of time they passively spend on their devices, and terms like “overuse,” “compulsive use,” and even “tech addiction” are often used to highlight the negative impacts that technology can have on people’s mental health and social interactions. Smart devices, and particularly social networks, can easily become a source of distraction and interfere with people’s daily activities like studying, working, and driving, as well as making them less productive and more stressed [1].
+          </p>
+
+          <p>
+            Attention-Capture Damaging Patterns (ACDPs), initially framed as “dark patterns” by Harry Brignull in 2011, are designed mechanisms that exploit cognitive and emotional vulnerabilities to maximize user engagement. They have evolved into a miscellaneous set of strategies that manipulate user behavior to serve platform-centric objectives. As defined by Brignull, “dark patterns” initially described deceptive design elements that manipulated users into taking unintended actions, such as making unwanted purchases or disclosing personal information. Over time, this concept evolved into what are now termed ACDPs, reflecting a broader range of manipulative mechanisms, including infinite scrolling, automatic video playback, and gamified engagement metrics (Gomes et al., 2025) [2].
+          </p>
+
+          <p>
+            These patterns can be found everywhere: endless update- and engagement-based notifications, rewards on streaks on platforms such as TikTok or Snapchat, challenges requiring consistent and repeated use of an app, website, or video game, autoplay options in YouTube, ads that can’t be turned off or closed, or tabs that may distract the user from their original focus, such as a browser opening on breaking news or recommended content first instead of a clean browsing bar.
+          </p>
+
+          <p>
+            The consequences for users are not to be underestimated: Cognitive Manipulation and Interface Ambiguity Patterns can result in anxiety (fear of missing out), impulsive decisions, and difficulty disconnecting. Compulsive engagement can lead to reduced focus and productivity, mental exhaustion, and in more severe cases, compulsion and addiction. A disturbance of healthy use patterns can look like symptoms such as stress, fatigue, irritability, and disrupted sleep (Gomes et al., 2025) [3].
+          </p>
+
+          <p>
+            To help users regain a sense of agency and control over their technology habits, researchers and developers have created Digital Self-Control Tools (DSCTs)—such as browser extensions and mobile apps designed to regulate device usage. However, the human-computer interaction (HCI) community has raised several concerns regarding their efficacy. Primarily, these tools emphasize reducing overall screen time by relying heavily on an individual's own capacity for self-monitoring. As a result, they experience high abandonment rates and fail to produce lasting behavioral change. Even newer iterations that offer more proactive user support lack long-term evaluation. Ultimately, DSCTs fail to resolve a fundamental paradox: using technology to curb the consumption of other technologies within a digital ecosystem financially driven by continuous user engagement (Roffarello et al., 2025).
+          </p>
+
+          <p>
+            Roffarello et al. (2023) propose alternative design patterns for some of the most common ACDPs: to offer options for users to customize or disable features that they find distracting, to highlight the estimated time investment of new content so that users can avoid opening an app or a website if it does not fit their current situation, to enable the user to save content for future consumption instead of infinite scrolling, and to ensure that advertisements are relevant, transparent, and clearly distinguishable from other content so they can be easily ignored [4].
           </p>
 
           <div class="article-callout">
-            Highlight a central takeaway or thesis sentence from your article inside this callout block.
+            I argue otherwise. Policy changes are necessary to change the algorithm and interface designs, instead of placing all the responsibility and awareness to change their behavior on the individual. The system is rigged against them.
           </div>
 
           <p>
-            Develop your supporting points with concrete examples from computer science, AI ethics, accessibility, or creative writing, and list your sources in the references section below.
+            In response to the well-documented limitations of individual Digital Self-Control Tools (DSCTs), the European Union’s Digital Services Act (DSA) attempted to shift the burden of digital self-regulation from the user to the platform. The DSA intervenes directly in upstream interface architecture. Through Article 25, it prohibits manipulative "dark patterns" that exploit friction asymmetry or nagging to erode user autonomy. Simultaneously, Articles 34 and 35 obligate Very Large Online Platforms to assess and mitigate systemic risks to users’ mental well-being—a provision regulators have increasingly invoked to scrutinize habit-forming mechanics such as infinite scroll, autoplay, and algorithmically profiled feeds (Digital Services Act, 2022, art. 35) [5].
+          </p>
+
+          <p>
+            Despite this structural ambition, the DSA falls short of resolving the core tension between user agency and the digital attention economy. Because the legislation targets broad deception and systemic harm rather than explicitly banning specific engagement mechanics, it leaves a wide gray area between persuasive design and actionable addiction, placing a heavy evidentiary burden on regulators to prove psychological harm. Furthermore, by relying largely on platform self-assessments and optional user controls—such as non-profiled feeds that can be buried in settings menus—the law risks encouraging superficial compliance rather than meaningful redesign. Ultimately, like the DSCTs before it, the DSA leaves the underlying ad-driven business model untouched, ensuring that platforms remain financially incentivized to engineer subtle, novel methods of capturing human attention faster than regulatory frameworks can adapt.
+          </p>
+
+          <p>
+            To break the monopoly platforms hold over how attention is captured, policy can mandate algorithmic interoperability (middleware)—requiring dominant platforms to let users swap out engagement-maximizing recommendation engines for independent, well-being-aligned feeds (Hogg et al., 2024) [6]. Simultaneously, moving usage boundaries from easily abandoned third-party DSCTs into mandatory, operating-system-level controls (such as standardized pause prompts, hard session limits, and scheduled notification blackouts) restores genuine friction where platform interfaces actively suppress it.
+          </p>
+
+          <p>
+            In countries like the United States, where broad federal interface bans face First Amendment challenges as well as huge social media lobbies backed by politicians and driven by profit incentives, courts and lawmakers can target attention-capture patterns as defective product designs rather than protected speech. Holding platforms financially liable under product liability law for engineering interface mechanics that foreseeably induce compulsive use, paired with restrictions on behavioral ad-profiling, directly confronts the core contradiction identified in HCI research: it alters the economic calculus so platforms are no longer rewarded for maximizing continuous, non-consensual engagement.
+          </p>
+
+          <p>
+            While returning to the simplicity of a 2000s-era flip phone is a valid personal preference, sacrificing modern functionality should not be the price of digital autonomy. Smartphones, social media, and connected devices are deeply embedded in the daily lives of both adolescents and adults, and—just as in any other consumer industry—users should not have to opt out of contemporary technology simply to safeguard themselves. Protecting human attention, mental well-being, and user agency is a foundational design responsibility that must be built into modern digital ecosystems, rather than treated as a luxury reserved for those willing to disconnect.
           </p>
         </div>
 
         <div class="references-box">
           <h3>References</h3>
-          <ol>
-            <li>Author Last Name, First Name, <em>Title of Source</em> (Year). <a href="https://example.com" target="_blank" rel="noopener">https://example.com</a></li>
-            <li>Author Last Name, First Name, <em>Second Reference Title</em> (Year).</li>
+          <ol class="references-list">
+            <li>
+              <span class="ref-num">[1]</span>
+              <span>Alberto Monge Roffarello, Luigi De Russis, and Kai Lukoff. 2025. The Digital Attention Heuristics: Supporting the User’s Attention by Design. <em>ACM Trans. Comput.-Hum. Interact.</em> 32, 4, Article 38 (August 2025), 41 pages. <a href="https://doi.org/10.1145/3725215" target="_blank" rel="noopener">https://doi.org/10.1145/3725215</a></span>
+            </li>
+            <li>
+              <span class="ref-num">[2]</span>
+              <span>Gomes, T., Schneider, D., &amp; Correia, A. (2025). Attention-Capture Damaging Patterns in UI Design: In Search of a Socio-Technical Mitigation Strategy. In D. Glowacka, C. Santoro, &amp; Z. Xiao (Eds.), <em>IUI-WS 2025: Workshops at the International Conference on Intelligent User Interfaces (IUI) 2025</em> (Article 7). RWTH Aachen. CEUR Workshop Proceedings, 3957. <a href="https://ceur-ws.org/Vol-3957/SOCIALIZE-paper07.pdf" target="_blank" rel="noopener">https://ceur-ws.org/Vol-3957/SOCIALIZE-paper07.pdf</a></span>
+            </li>
+            <li>
+              <span class="ref-num">[3]</span>
+              <span>Gomes, T., Correia, A., de Souza, J., &amp; Schneider, D. (2025). Unveiling the Expanding Landscape of Attention-Capture Damaging Patterns. In J. Filipe, M. Śmiałek, A. Brodsky, &amp; S. Hammoudi (Eds.), <em>ICEIS 2025: Proceedings of the 27th International Conference on Enterprise Information Systems, Volume 2</em> (pp. 622–629). SCITEPRESS - Science and Technology Publications. <a href="https://doi.org/10.5220/0013440100003929" target="_blank" rel="noopener">https://doi.org/10.5220/0013440100003929</a></span>
+            </li>
+            <li>
+              <span class="ref-num">[4]</span>
+              <span>Alberto Monge Roffarello, Kai Lukoff, and Luigi De Russis. 2023. Defining and Identifying Attention Capture Deceptive Designs in Digital Interfaces. In <em>Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems (CHI ’23)</em>, April 23–28, 2023, Hamburg, Germany. ACM, New York, NY, USA, 19 pages. <a href="https://doi.org/10.1145/3544548.3580729" target="_blank" rel="noopener">https://doi.org/10.1145/3544548.3580729</a></span>
+            </li>
+            <li>
+              <span class="ref-num">[5]</span>
+              <span>Regulation (EU) 2022/2065 of the European Parliament and of the Council of 19 October 2022 on a Single Market For Digital Services and amending Directive 2000/31/EC (Digital Services Act), art. 35, 2022 O.J. (L 277) 1. <a href="https://eur-lex.europa.eu/eli/reg/2022/2065/oj" target="_blank" rel="noopener">https://eur-lex.europa.eu/eli/reg/2022/2065/oj</a></span>
+            </li>
+            <li>
+              <span class="ref-num">[6]</span>
+              <span>Hogg, L., DiResta, R., Fukuyama, F., et al. (2024). Shaping the Future of Social Media with Middleware. <em>arXiv</em>. <a href="https://doi.org/10.48550/arxiv.2412.10283" target="_blank" rel="noopener">https://doi.org/10.48550/arxiv.2412.10283</a></span>
+            </li>
+            <li>
+              <span class="ref-num">[7]</span>
+              <span>Carney, A., &amp; Bret, A. (2026, November 17). Digital Fairness Act: 'Addictive design' and 'dark patterns' in the crosshairs. <em>Pinsent Masons Out-Law</em>. <a href="https://www.pinsentmasons.com/out-law/analysis/digital-fairness-act-addictive-design-dark-patterns-crosshairs" target="_blank" rel="noopener">https://www.pinsentmasons.com/out-law/analysis/digital-fairness-act-addictive-design-dark-patterns-crosshairs</a></span>
+            </li>
           </ol>
         </div>
       </article>
