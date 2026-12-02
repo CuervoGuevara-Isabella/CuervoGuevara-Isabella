@@ -765,11 +765,30 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
+    .article-figure {
+      margin: 0 0 1.75rem 0;
+    }
+
     .article-img-slot {
       width: 100%;
       height: 280px;
       border-radius: 8px;
-      margin-bottom: 1.75rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .article-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .article-caption a {
+      color: var(--blue-primary);
+      text-decoration: none;
+    }
+
+    .article-caption a:hover {
+      text-decoration: underline;
     }
 
     .article-content {
@@ -781,6 +800,7 @@
 
     .article-content p {
       margin: 0 0 1.25rem 0;
+      text-align: justify;
     }
 
     .article-callout {
@@ -792,6 +812,7 @@
       font-weight: 600;
       font-size: 1.04rem;
       color: var(--text-main);
+      text-align: justify;
     }
 
     .references-box {
@@ -1080,8 +1101,8 @@
               <span class="project-year">2023</span>
             </div>
             <div class="img-slot project-img-slot">
-              <span class="img-slot-label">Project 1 Picture (project-1.jpg)</span>
-              <img src="project-1.jpg" alt="Nutri-Traffic Light synthetic biology project" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+              <span class="img-slot-label">Project 1 Picture (project-1.png)</span>
+              <img src="project-1.png" alt="Nutri-Traffic Light synthetic biology project" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
             </div>
             <h3>SynBio Boot Camp 3.0 by The Bridge Biofoundry | Nutri-Traffic Light: Nutrient Detector in Soils</h3>
             <p>
@@ -1109,8 +1130,8 @@
               <span class="project-year">2026</span>
             </div>
             <div class="img-slot project-img-slot">
-              <span class="img-slot-label">Project 2 Picture (project-2.jpg)</span>
-              <img src="project-2.jpg" alt="Interactive Clock and Scrollbox LED display" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+              <span class="img-slot-label">Project 2 Picture (project-2.jpeg)</span>
+              <img src="project-2.jpeg" alt="Interactive Clock and Scrollbox LED display" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
             </div>
             <h3>Interactive Clock and Scrollbox</h3>
             <p>
@@ -1133,8 +1154,8 @@
               <span class="project-year">2026</span>
             </div>
             <div class="img-slot project-img-slot">
-              <span class="img-slot-label">Project 3 Picture (project-3.jpg)</span>
-              <img src="project-3.jpg" alt="BLADEX Online Banking Platform data analytics streamlining project" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+              <span class="img-slot-label">Project 3 Picture (project-3.png)</span>
+              <img src="project-3.png" alt="BLADEX Online Banking Platform data analytics streamlining project" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
             </div>
             <h3>Data Analytics Streamlining Project for the Online Banking Platform Affiliation Process of a Bank – BLADEX</h3>
             <p>
@@ -1158,8 +1179,8 @@
               <span class="project-year">2019–2025</span>
             </div>
             <div class="img-slot project-img-slot">
-              <span class="img-slot-label">Project 4 Picture (project-4.jpg)</span>
-              <img src="project-4.jpg" alt="Competitive Debating Leadership and World Schools Debating Championship" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+              <span class="img-slot-label">Project 4 Picture (project-4.jpeg)</span>
+              <img src="project-4.jpeg" alt="Competitive Debating Leadership and World Schools Debating Championship" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
             </div>
             <h3>Competitive Debating Leadership through the Panamanian National Scholar Debate Team and Other Open University-Level Tournaments</h3>
             <p>
@@ -1237,11 +1258,16 @@
         <h2 class="article-subtitle">The Need for Social Media Companies to Address Attention-Capture Damaging Patterns</h2>
         <div class="article-byline">By Isabella Cuervo Guevara · Published December 2026</div>
 
-        <!-- Space for Opinion Article Picture -->
-        <div class="img-slot article-img-slot">
-          <span class="img-slot-label">Article Featured Picture (article-cover.jpg)</span>
-          <img src="article-cover.jpg" alt="Diagram or illustration supporting the opinion article" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
-        </div>
+        <!-- Space for Opinion Article Picture with Source Credit -->
+        <figure class="article-figure">
+          <div class="img-slot article-img-slot">
+            <span class="img-slot-label">Article Featured Picture (article-cover.webp)</span>
+            <img src="article-cover.webp" alt="Smartphone screen time tracking illustration" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
+          </div>
+          <figcaption class="article-caption">
+            Image credit: <a href="https://parental-control.flashget.com/de/10-apps-that-track-phone-usage-on-android-and-iphone#why-do-you-need-a-phone-usage-tracker" target="_blank" rel="noopener">FlashGet Kids</a>
+          </figcaption>
+        </figure>
 
         <div class="article-content">
           <p>
