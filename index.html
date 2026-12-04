@@ -23,6 +23,17 @@
       --amber-dark: #b45309;
       --amber-light: #fef3c7;
       --amber-border: #fde68a;
+
+      /* Classic Retro Window Palette */
+      --win-bg: #e8ecf2;
+      --win-bar: #1e3a8a;
+      --win-bar-end: #2563eb;
+      --win-border-light: #ffffff;
+      --win-border-dark: #94a3b8;
+      --win-border-shadow: #475569;
+
+      /* Unified Professional Editorial Font */
+      --font-main: Georgia, "Times New Roman", Times, serif;
     }
 
     * {
@@ -30,7 +41,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--font-main);
       background-color: var(--bg-page);
       background-image:
         radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px),
@@ -38,7 +49,7 @@
       background-size: 32px 32px;
       background-position: 0 0, 16px 16px;
       color: var(--text-main);
-      line-height: 1.65;
+      line-height: 1.68;
       font-size: 16px;
       margin: 0;
       padding: 0;
@@ -105,8 +116,9 @@
     }
 
     .nav-brand {
+      font-family: var(--font-main);
       font-weight: 700;
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       color: var(--text-main);
       background: none;
       border: none;
@@ -139,9 +151,9 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.92rem;
+      font-family: var(--font-main);
+      font-weight: 700;
+      font-size: 0.94rem;
       padding: 0.45rem 0.95rem;
       border-radius: 6px;
       cursor: pointer;
@@ -187,7 +199,8 @@
     }
 
     .panel-header h2 {
-      font-size: 1.5rem;
+      font-family: var(--font-main);
+      font-size: 1.55rem;
       font-weight: 700;
       margin: 0 0 0.35rem 0;
       display: flex;
@@ -207,38 +220,40 @@
     .panel-header p {
       margin: 0;
       color: var(--text-muted);
-      font-size: 0.98rem;
+      font-size: 1rem;
     }
 
-    /* Precision Tech Corner Brackets */
+    /* Spaced Precision Tech Corner Brackets (Non-Overlapping like Profile Frame) */
     .tech-frame {
       position: relative;
+      margin: 8px;
     }
 
     .tech-frame::before,
     .tech-frame::after {
       content: "";
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 22px;
+      height: 22px;
       pointer-events: none;
       transition: border-color 0.2s ease;
+      z-index: 2;
     }
 
     .tech-frame::before {
-      top: -5px;
-      left: -5px;
+      top: -8px;
+      left: -8px;
       border-top: 2px solid var(--blue-primary);
       border-left: 2px solid var(--blue-primary);
-      border-top-left-radius: 4px;
+      border-top-left-radius: 8px;
     }
 
     .tech-frame::after {
-      bottom: -5px;
-      right: -5px;
+      bottom: -8px;
+      right: -8px;
       border-bottom: 2px solid var(--amber-primary);
       border-right: 2px solid var(--amber-primary);
-      border-bottom-right-radius: 4px;
+      border-bottom-right-radius: 8px;
     }
 
     /* Visible Image Placeholder Styling */
@@ -253,13 +268,13 @@
     }
 
     .img-slot-label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.72rem;
+      font-family: var(--font-main);
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--blue-dark);
       text-align: center;
       padding: 0.35rem;
-      line-height: 1.25;
+      line-height: 1.3;
     }
 
     .img-slot img {
@@ -326,10 +341,15 @@
       border: 2px solid var(--blue-primary);
     }
 
+    .about-intro {
+      flex: 1;
+    }
+
     .about-intro h1 {
-      font-size: 1.95rem;
+      font-family: var(--font-main);
+      font-size: 2rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       margin: 0 0 0.6rem 0;
     }
 
@@ -345,9 +365,9 @@
       background-color: var(--blue-light);
       color: var(--blue-dark);
       border: 1px solid var(--blue-border);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.25rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.28rem 0.9rem;
       border-radius: 999px;
     }
 
@@ -355,9 +375,9 @@
       background-color: var(--amber-light);
       color: var(--amber-dark);
       border: 1px solid var(--amber-border);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.24rem 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 0.26rem 0.9rem;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -370,12 +390,141 @@
       color: var(--amber-primary);
     }
 
-    .about-intro p {
+    /* Retro Classic OS Window for Roles & Awards */
+    .retro-window {
+      background-color: var(--win-bg);
+      border-top: 2px solid var(--win-border-light);
+      border-left: 2px solid var(--win-border-light);
+      border-right: 2px solid var(--win-border-shadow);
+      border-bottom: 2px solid var(--win-border-shadow);
+      box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.14);
+      margin-bottom: 1.35rem;
+      text-align: left;
+    }
+
+    .retro-titlebar {
+      background: linear-gradient(90deg, var(--win-bar) 0%, var(--win-bar-end) 100%);
+      color: #ffffff;
+      padding: 0.32rem 0.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .retro-title-left {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .retro-controls {
+      display: flex;
+      gap: 3px;
+    }
+
+    .retro-ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 15px;
+      background-color: var(--win-bg);
+      color: var(--text-main);
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1;
+      border-top: 1.5px solid var(--win-border-light);
+      border-left: 1.5px solid var(--win-border-light);
+      border-right: 1.5px solid var(--win-border-shadow);
+      border-bottom: 1.5px solid var(--win-border-shadow);
+      user-select: none;
+    }
+
+    .retro-body {
+      background-color: #ffffff;
+      margin: 4px;
+      padding: 0.85rem 1rem;
+      border-top: 1.5px solid var(--win-border-dark);
+      border-left: 1.5px solid var(--win-border-dark);
+      border-right: 1.5px solid var(--win-border-light);
+      border-bottom: 1.5px solid var(--win-border-light);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .retro-section {
+      margin-bottom: 0.8rem;
+    }
+
+    .retro-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .retro-section-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue-dark);
+      background-color: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      padding: 0.12rem 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .retro-section-heading.amber {
+      color: var(--amber-dark);
+      background-color: var(--amber-light);
+      border-color: var(--amber-border);
+    }
+
+    .retro-list {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    .retro-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .retro-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .retro-statusbar {
+      background-color: var(--win-bg);
+      border-top: 1px solid var(--win-border-dark);
+      padding: 0.22rem 0.6rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
-      margin: 0 0 1.35rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .about-bio p {
+      color: var(--text-muted);
+      margin: 0 0 1rem 0;
       max-width: 62ch;
-      font-size: 0.97rem;
-      line-height: 1.7;
+      font-size: 0.98rem;
+      line-height: 1.72;
+      text-align: justify;
+    }
+
+    .about-bio p:last-of-type {
+      margin-bottom: 1.35rem;
+    }
+
+    .about-bio strong {
+      color: var(--text-main);
     }
 
     .contact-links {
@@ -386,12 +535,12 @@
 
     .contact-links a {
       text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       color: var(--blue-primary);
       background-color: var(--blue-light);
       border: 1px solid var(--blue-border);
-      padding: 0.38rem 0.9rem;
+      padding: 0.38rem 0.95rem;
       border-radius: 6px;
       transition: all 0.15s ease;
     }
@@ -401,28 +550,15 @@
       color: #ffffff;
     }
 
-    .contact-links a.resume-btn {
-      background-color: var(--amber-light);
-      color: var(--amber-dark);
-      border-color: var(--amber-border);
-    }
-
-    .contact-links a.resume-btn:hover {
-      background-color: var(--amber-primary);
-      color: #ffffff;
-      border-color: var(--amber-primary);
-    }
-
     /* Skills Section inside About */
     .skills-section {
       padding-top: 1.75rem;
     }
 
     .skills-section h3 {
-      font-size: 1.02rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      font-family: var(--font-main);
+      font-size: 1.08rem;
+      font-weight: 700;
       color: var(--text-main);
       margin: 0 0 1.1rem 0;
     }
@@ -434,7 +570,7 @@
 
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.25rem;
     }
 
@@ -442,11 +578,12 @@
       background-color: var(--bg-page);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
-      padding: 1.1rem 1.15rem;
+      padding: 1.15rem 1.25rem;
     }
 
     .skill-group h4 {
-      font-size: 0.92rem;
+      font-family: var(--font-main);
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-main);
       margin: 0 0 0.75rem 0;
@@ -477,14 +614,14 @@
     }
 
     .lang-name {
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       color: var(--text-main);
     }
 
     .lang-level {
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--blue-dark);
     }
 
@@ -515,9 +652,9 @@
     .lang-scale {
       display: flex;
       justify-content: space-between;
-      font-size: 0.66rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 0.5rem;
+      margin-top: 0.55rem;
       padding-top: 0.45rem;
       border-top: 1px dashed var(--border-subtle);
     }
@@ -525,16 +662,16 @@
     .skill-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
     .skill-tags span {
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      font-size: 0.82rem;
-      font-weight: 500;
-      padding: 0.25rem 0.6rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
       border-radius: 5px;
     }
 
@@ -542,7 +679,7 @@
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
+      gap: 1.65rem;
     }
 
     .project-square {
@@ -571,7 +708,7 @@
     }
 
     .project-number {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-main);
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--amber-dark);
@@ -582,8 +719,9 @@
     }
 
     .project-year {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
+      font-family: var(--font-main);
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--text-muted);
     }
 
@@ -599,17 +737,19 @@
     }
 
     .project-square h3 {
+      font-family: var(--font-main);
       font-size: 1.12rem;
-      line-height: 1.35;
-      margin: 0 0 0.55rem 0;
+      line-height: 1.38;
+      margin: 0 0 0.65rem 0;
       color: var(--text-main);
     }
 
     .project-square p {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
       margin: 0 0 0.85rem 0;
-      line-height: 1.6;
+      line-height: 1.65;
+      text-align: justify;
     }
 
     .project-footer {
@@ -623,8 +763,8 @@
 
     .project-tech {
       align-self: flex-start;
-      font-size: 0.79rem;
-      font-weight: 600;
+      font-size: 0.81rem;
+      font-weight: 700;
       color: var(--blue-dark);
       background-color: var(--blue-light);
       padding: 0.22rem 0.6rem;
@@ -638,8 +778,8 @@
     }
 
     .project-link {
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--blue-primary);
       text-decoration: none;
     }
@@ -655,7 +795,7 @@
       border-left: 4px solid var(--blue-primary);
       border-radius: 10px;
       padding: 1.65rem;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.65rem;
       display: flex;
       gap: 1.5rem;
       align-items: flex-start;
@@ -690,16 +830,17 @@
     }
 
     .exp-header h3 {
-      font-size: 1.12rem;
+      font-family: var(--font-main);
+      font-size: 1.14rem;
       line-height: 1.35;
       margin: 0;
       color: var(--text-main);
     }
 
     .exp-date {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-family: var(--font-main);
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--amber-dark);
       background-color: var(--amber-light);
       border: 1px solid var(--amber-border);
@@ -709,8 +850,8 @@
     }
 
     .exp-company {
-      font-size: 0.94rem;
-      font-weight: 600;
+      font-size: 0.96rem;
+      font-weight: 700;
       color: var(--blue-primary);
       margin-bottom: 0.65rem;
     }
@@ -718,8 +859,9 @@
     .exp-body p {
       margin: 0 0 1rem 0;
       color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.65;
+      font-size: 0.96rem;
+      line-height: 1.68;
+      text-align: justify;
     }
 
     .exp-photo-slot {
@@ -754,16 +896,17 @@
     }
 
     .article-card h1 {
+      font-family: var(--font-main);
       font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.28;
       color: var(--text-main);
       margin: 0 0 0.55rem 0;
     }
 
     .article-subtitle {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--font-main);
       font-style: italic;
       font-size: 1.18rem;
       font-weight: 400;
@@ -773,7 +916,7 @@
     }
 
     .article-byline {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       padding-bottom: 1.35rem;
       margin-bottom: 1.6rem;
@@ -792,7 +935,7 @@
     }
 
     .article-caption {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       text-align: right;
     }
@@ -808,7 +951,7 @@
 
     .article-content {
       max-width: 68ch;
-      font-size: 1.01rem;
+      font-size: 1.02rem;
       line-height: 1.78;
       color: var(--text-main);
     }
@@ -824,7 +967,7 @@
       padding: 1.05rem 1.3rem;
       border-radius: 0 8px 8px 0;
       margin: 1.65rem 0;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 1.04rem;
       color: var(--text-main);
       text-align: justify;
@@ -837,7 +980,8 @@
     }
 
     .references-box h3 {
-      font-size: 1rem;
+      font-family: var(--font-main);
+      font-size: 1.02rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-main);
@@ -849,8 +993,8 @@
       margin: 0;
       padding: 0;
       color: var(--text-muted);
-      font-size: 0.88rem;
-      line-height: 1.6;
+      font-size: 0.9rem;
+      line-height: 1.62;
     }
 
     .references-list li {
@@ -862,7 +1006,7 @@
     }
 
     .ref-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-main);
       font-weight: 700;
       color: var(--blue-dark);
       flex-shrink: 0;
@@ -879,7 +1023,7 @@
 
     footer {
       text-align: center;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       margin-top: 3rem;
       padding-top: 1.5rem;
@@ -1007,14 +1151,68 @@
               <span class="role-badge">B.S. in Computer Science Major with a Creative Writing Minor Student</span>
               <span class="uni-badge">Rowan University <span class="uni-dot">•</span> Glassboro, New Jersey</span>
             </div>
-            <p>
-              The first thing I’d like you to know about my academic path is that studying two different disciplines—one in STEM and another in the liberal arts—felt completely intentional to me. When it comes to Computer Science, I am passionate about the data analytics, AI, and Human-Computer Interaction fields. The potential we have to harness large amounts of data to study assistive systems and make them more accessible is valuable and close to my heart. Additionally, studying the ethics behind AI models and working in AI alignment is something I would like to be involved in researching. The other academic path I am pursuing, Creative Writing, is deeply connected to my avid reading habits since I was a little kid and the beauty of making people feel seen on the pages of a book. I have written fiction, non-fiction, poetry, and personal essays, with my first publication of a non-fiction essay titled "Storing of Faded Memories" which will be issued in <em>Avant Literary Magazine</em>’s Spring 2027 edition.
-            </p>
+
+            <!-- Retro Classic OS Window: Roles, Awards & Scholarships -->
+            <div class="retro-window" role="region" aria-label="Roles, Awards, and Scholarships">
+              <div class="retro-titlebar">
+                <div class="retro-title-left">
+                  <!-- Classic Pixel-Style Arrow Cursor Icon -->
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2 1V13L5.2 9.8L7.6 15L9.6 14.1L7.2 8.9H11.8L2 1Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Honors_&_Leadership.exe</span>
+                </div>
+                <div class="retro-controls" aria-hidden="true">
+                  <span class="retro-ctrl-btn">_</span>
+                  <span class="retro-ctrl-btn">□</span>
+                  <span class="retro-ctrl-btn">×</span>
+                </div>
+              </div>
+
+              <div class="retro-body">
+                <div class="retro-section">
+                  <div class="retro-section-heading">Roles</div>
+                  <ul class="retro-list">
+                    <li><strong>Secretary:</strong> Association for Computing Machinery – Women Chapter at Rowan University (2026–2027). Previously Events Coordinator (2025–2026).</li>
+                    <li><strong>Peer Mentor:</strong> Dr. Harley E. Flack Student Mentoring Program at Rowan University (2026–2027).</li>
+                  </ul>
+                </div>
+
+                <div class="retro-section">
+                  <div class="retro-section-heading amber">Awards &amp; Other Scholarships</div>
+                  <ul class="retro-list">
+                    <li><strong>“Transformando Vidas” / Transforming Lives Scholarship</strong> | Full-ride college scholarship awarded by the Government of the Republic of Panama (2023).</li>
+                    <li><strong>Apollo Fellowship Recipient</strong> | Sponsored by Effective Altruism at Oxford University (2022).</li>
+                    <li><strong>Champion and Best Speaker</strong> of Panama’s National School Debate Tournament (2022).</li>
+                    <li><strong>Champion</strong> of debate tournaments for Women and Gender Minorities organized by Cambridge University and Trinity College (2021).</li>
+                    <li><strong>Finalist or Semifinalist &amp; Top 10 Speaker</strong> in over 20 debate tournaments (2019–2024).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="retro-statusbar">
+                <span>7 records loaded</span>
+                <span>Rowan CS · Panama</span>
+              </div>
+            </div>
+
+            <div class="about-bio">
+              <p>
+                The first thing I’d like you to know about my academic path is that studying two different disciplines—one in STEM and another in the liberal arts—felt completely intentional to me. When it comes to Computer Science, I am passionate about the <strong>data analytics, AI, and Human-Computer Interaction</strong> fields.
+              </p>
+              <p>
+                The potential we have to harness large amounts of data to study assistive systems and make them more accessible is valuable and close to my heart. Additionally, studying the ethics behind AI models and working in AI alignment is something I would like to be involved in researching.
+              </p>
+              <p>
+                The other academic path I am pursuing, Creative Writing, is deeply connected to my avid reading habits since I was a little kid and the beauty of making people feel seen on the pages of a book. I have written fiction, non-fiction, poetry, and personal essays, with <strong>my first publication of a non-fiction essay titled "Storing of Faded Memories" which will be issued in <em>Avant Literary Magazine</em>’s Spring 2027 edition</strong>.
+              </p>
+            </div>
+
             <div class="contact-links">
               <a href="mailto:cuervo77@rowan.edu">Email</a>
               <a href="https://github.com/CuervoGuevara-Isabella" target="_blank" rel="noopener">GitHub</a>
               <a href="https://www.linkedin.com/in/isabella-cuervo-guevara-774a90283" target="_blank" rel="noopener">LinkedIn</a>
-              <a href="resume.pdf" class="resume-btn" target="_blank" rel="noopener">Resume</a>
+              <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
             </div>
           </div>
         </div>
@@ -1083,16 +1281,6 @@
               </div>
             </div>
 
-            <!-- Square 3: Writing and Liberal Arts -->
-            <div class="skill-group">
-              <h4><span></span> Writing &amp; Liberal Arts</h4>
-              <div class="skill-tags">
-                <span>Text Editing &amp; Revisions</span>
-                <span>Canva Pro</span>
-                <span>Longform Layouts &amp; Design</span>
-              </div>
-            </div>
-
           </div>
         </div>
       </div>
@@ -1121,10 +1309,10 @@
             </div>
             <h3>SynBio Boot Camp 3.0 by The Bridge Biofoundry | Nutri-Traffic Light: Nutrient Detector in Soils</h3>
             <p>
-              For this biotechnology hackathon, alongside my teammates, I built a biotechnology construct—an engineered DNA sequence placed onto a vector so genetic material can be introduced into a target cell, replicated, and expressed. This construct detects and addresses deficiencies of essential nutrients in agricultural soils: nitrogen, phosphorus, and potassium.
+              At a biotechnology hackathon, my team and I engineered a custom DNA construct designed to detect and remediate nutrient deficiencies in agricultural soil. By integrating this sequence into a delivery vector for cellular replication and expression, we created a targeted biological solution to restore essential nitrogen, phosphorus, and potassium levels.
             </p>
             <p>
-              Applied genomic and protein searching and construction tools including BioCyc, iGEM Registry of Standard Biological Parts, Benchling, UniProt, BLAST, PubChem, Enzyme databases, and BioBricks. We presented an entrepreneurship model for small-scale farming, receiving nominations in Food/Agriculture, Environment, and Bioentrepreneurship and winning a gold medal among 500 university and high school students across Latin America.
+              We applied genomic and protein searching and construction tools including BioCyc, iGEM Registry of Standard Biological Parts, Benchling, UniProt, BLAST, PubChem, Enzyme databases, and BioBricks. We presented an entrepreneurship model for small-scale farming, receiving nominations in Food/Agriculture, Environment, and Bioentrepreneurship and winning a gold medal among 500 university and high school students across Latin America.
             </p>
           </div>
           <div class="project-footer">
@@ -1148,12 +1336,12 @@
               <span class="img-slot-label">Project 2 Picture (project-2.jpeg)</span>
               <img src="project-2.jpeg" alt="Interactive Clock and Scrollbox LED display" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
             </div>
-            <h3>Interactive Clock and Scrollbox</h3>
+            <h3>Interactive Clock and Scrollbox | Technical Build</h3>
             <p>
-              For a Computer Lab Techniques course, my teammate Danixa Acosta and I developed an interactive LED clock with multiple modes: 12-hour and 24-hour formats, current date in DD/MM/YY format, a display test switching background and text colors, a secondary time zone view, left-to-right message scrolling, and custom patterns built from individual LED lights, such as a staircase graphic.
+              For a Computer Lab Techniques course, my teammate and I engineered a multi-mode interactive LED clock featuring dynamic display capabilities. Alongside standard 12/24-hour timekeeping, a secondary time zone view, and DD/MM/YY date tracking, we programmed a color-inverting display test, left-to-right text scrolling, and pixel-level custom graphics like an animated staircase.
             </p>
             <p>
-              For the Scrollbox, we expanded our text message scroller to let users control scrolling speed, reverse direction, flip the message upside down, blink the display, or input a custom message of their own choosing. This hands-on project gave us experience exploring the Linux command library, controlling versions of our code through Git, making numbers, shapes, and letters with bits representing spots on the LED screen, and challenged us to think outside the box for tests that involved turning other modes off or combining a few of them together.
+              For the Scrollbox, we expanded our text message scroller to let users control scrolling speed, reverse direction, flip the message upside down, blink the display, or input a custom message of their own choosing. This hands-on project gave us experience exploring the Linux command library, controlling versions of our code through Git, making numbers, shapes, and letters with bits representing spots on the LED screen, and challenged us to think outside the box for tests involving turning other modes off or combining a few of them together.
             </p>
           </div>
           <div class="project-footer">
@@ -1172,7 +1360,7 @@
               <span class="img-slot-label">Project 3 Picture (project-3.png)</span>
               <img src="project-3.png" alt="BLADEX Online Banking Platform data analytics streamlining project" onload="this.parentElement.classList.add('has-img')" onerror="this.style.display='none'">
             </div>
-            <h3>Data Analytics Streamlining Project for the Online Banking Platform Affiliation Process of a Bank – BLADEX</h3>
+            <h3>Data Analytics Streamlining Project for the Online Banking Platform Affiliation Process of a Bank | BLADEX</h3>
             <p>
               During my internship at BLADEX, I was assigned to the Business and Commercial Cells Department, which oversaw the affiliation of clients to their newly released Online Banking Platform. Before creating the clients’ users and credentials on the website, the department needed to receive and verify contractual documents, send emails back and forth, and document the clients’ preferences and uses for their accounts and powers. I compiled client progress information, common errors with documents, and time taken for each phase, separated by commercial groups and individual clients. Through graphs and data analytics, I delivered a streamlining solution to reduce the affiliation time and tackle the bottlenecks in this process, providing recommendations for the communication channels and documentation changes.
             </p>
@@ -1199,7 +1387,7 @@
             </div>
             <h3>Competitive Debating Leadership through the Panamanian National Scholar Debate Team and Other Open University-Level Tournaments</h3>
             <p>
-              Through my high school years, I led as captain for the Panamanian national team that represented us at the World Schools Debating Championship (WSDC), a competition consisting of over 70 national teams, both in 2021 and 2022. Both teams consisted of four or five members and required intensive preparation in topics ranging from International Relations and Philosophy to Economics or Social Movements. It consists of 8-minute speeches defending a side of a given topic, with some topics given only an hour before the round, and some to prepare in advance. We ranked as 7th best team in the English as a Foreign Language category in 2021. Beyond that, I then judged at WSDC 2025, and have since participated in many other open tournaments, placing in the top speaker rankings, and becoming National Debate Scholar Champion in 2023. These events formed me in public speaking, organization of events, judging, and analytical thinking, but most of all in leadership and teamwork.
+              Throughout my high school years, I served as captain for the Panamanian national team that represented Panama at the World Schools Debating Championship (WSDC)—a competition consisting of over 70 national teams—in both 2021 and 2022. Both teams consisted of four or five members and required intensive preparation in topics ranging from International Relations and Philosophy to Economics and Social Movements. The format consists of 8-minute speeches defending one side of a given motion, with some topics announced only an hour before the round and others prepared in advance. We ranked as the 7th-best team in the English as a Foreign Language category in 2021. Beyond that, I later judged at WSDC 2025 and have competed in many other open tournaments, placing in the top speaker rankings and becoming National Debate Scholar Champion in 2023. These experiences shaped my skills in public speaking, event organization, judging, and analytical thinking, and above all in leadership and teamwork.
             </p>
           </div>
           <div class="project-footer">
@@ -1219,7 +1407,7 @@
     <section id="experience" class="tab-panel">
       <div class="panel-header">
         <h2>Experience</h2>
-        <p>Internships and academic support spanning banking analytics, computer science education, and public-sector communications.</p>
+        <p>My career path and hands-on industry experience.</p>
       </div>
 
       <!-- Experience Item 1: BLADEX -->
@@ -1401,7 +1589,7 @@
     </section>
 
     <footer>
-      Isabella Cuervo Guevara · Hosted on GitHub Pages
+      Isabella Cuervo Guevara · Portfolio · This space grows as I do: Always building and continuously updated.
     </footer>
 
   </main>
